@@ -1,0 +1,17 @@
+Wallet Manager
+Wallet Manager is responsible for creating and managing user wallets
+The first wallet is created when the application starts for the first time and a new Secret Root is generated
+users can add more wallets through the Add Wallet option
+when creating a new wallet users can choose between two options
+- Create a wallet using an existing Secret Root
+- Create a wallet using a new Secret Root
+if the user has only one Secret Root the application selects it automatically
+if the user has multiple Secret Roots the application allows the user to select one
+Each Secret Root can manage multiple wallets through independent derivation paths
+Each wallet has its own wallet identity and can be managed separately
+wallet categories are only used for interface organization and do not create new cryptographic wallets
+users can view their total assets across all wallets
+Simple Transfer allows users to transfer assets between wallets through real blockchain transactions
+all cryptocurrency wallets are non-custodial and private keys remain under the user's control
+The application must follow established cryptographic standards whenever possible and use custom solutions only when necessary
+update at V0.0.0
