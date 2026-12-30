@@ -1,4 +1,4 @@
-"""HD wallet account domain model using BIP-84 derivation paths"""
+"""HD account model using BIP-84 paths"""
 
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -12,12 +12,6 @@ BIP84_PURPOSE: int = 84
 
 @dataclass
 class Account:
-    """
-    An HD account belonging to a wallet under a Secret Root 
-    each account receives a unique hardened account index per Secret Root and
-    network, matching BIP-84 paths of the form m/84'/coin'/account'
-    """
-
     account_id: str
     wallet_id: str
     root_id: str
@@ -28,7 +22,6 @@ class Account:
     created_at: datetime = field(default_factory=_utc_now)
 
     def __post_init__(self) -> None:
-        """Validate and normalize account fields"""
         self.account_id = _validate_non_empty(self.account_id, "account_id")
         self.wallet_id = _validate_non_empty(self.wallet_id, "wallet_id")
         self.root_id = _validate_non_empty(self.root_id, "root_id")
@@ -52,12 +45,10 @@ class Account:
 
     @property
     def coin_type(self) -> int:
-        """return the BIP-44 coin type derived from the account network"""
         return self.network.coin_type
 
     @property
     def derivation_path(self) -> str:
-        """return the hardened account derivation path"""
         return f"m/{self.purpose}'/{self.coin_type}'/{self.account_index}'"
 
     @classmethod
@@ -69,7 +60,6 @@ class Account:
         account_index: int,
         purpose: int = BIP84_PURPOSE,
     ) -> "Account":
-        """Create a new account record with a generated UUID"""
         return cls(
             account_id=str(uuid.uuid4()),
             wallet_id=wallet_id,
@@ -80,5 +70,4 @@ class Account:
         )
 
     def mark_transaction_history(self) -> None:
-        """Mark this account as having observed transaction history"""
         self.has_transaction_history = True

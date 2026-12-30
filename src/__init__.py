@@ -1,3 +1,3 @@
-"""Non-custodial cryptocurrency wallet application package."""
+"""Non-custodial cryptocurrency wallet package"""
 
-__version__: str = "0.0.1"
+__version__: str = "0.0.3"

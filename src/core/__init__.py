@@ -1,4 +1,4 @@
-"""core domain models and wallet management package"""
+"""Core domain models package"""
 
 from src.core.account import Account, BIP84_PURPOSE
 from src.core.address import Address, AddressChain
